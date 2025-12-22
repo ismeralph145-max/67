@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For My Sian 💖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Dancing Script', cursive; 
+      color: #333; 
+      text-align: center;
+      margin: 0;
+      padding: 15px;
+      min-height: 100vh;
+      background: url('https://i.pinimg.com/1200x/cd/f2/b3/cdf2b35bf291aa36a5973ec5f4108529.jpg') center center / cover no-repeat fixed;
+      background-color: #fdf6f6;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(255, 255, 255, 0.4);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    header {
+      background: rgba(255, 255, 255, 0.8); 
+      padding: 40px 20px;
+      margin: 20px auto;
+      max-width: 95%;
+      border-radius: 80px; 
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+      backdrop-filter: blur(8px);
+    }
+
+    header h1 {
+      font-size: 3.5em;
+      margin: 0;
+      color: #c2185b; 
+      text-shadow: 0 0 15px #ff69b4;
+    }
+
+    header p {
+      font-size: 1.6em;
+      margin: 10px 0 0;
+      color: #880e4f;
+    }
+
+    h2 {
+      font-size: 2.3em;
+      color: #ad1457;
+      margin: 30px 0 20px;
+    }
+
+    .top-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    #kiss-btn, #our-song-btn {
+      background: rgba(248, 187, 208, 0.9); 
+      border: 4px solid #f06292;
+      color: #8c1414; 
+      padding: 30px 20px;
+      border-radius: 60px;
+      font-size: 1.9em;
+      min-height: 110px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    #kiss-btn:hover, #our-song-btn:hover {
+      background: #f06292;
+      color: white;
+    }
+
+    .music-note {
+      font-size: 1.3em;
+      color: #c2185b;
+      margin: 15px auto;
+    }
+
+    #countdown {
+      font-size: 1.4em;
+      color: #ad1457;
+    }
+
+    #kiss-counter {
+      font-size: 2em;
+      color: #d81b60;
+      margin: 40px auto;
+    }
+
+    .love-meter-section {
+      margin: 50px auto;
+      max-width: 90%;
+      background: rgba(255, 248, 253, 0.9);
+      padding: 40px;
+      border-radius: 40px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+      backdrop-filter: blur(8px);
+    }
+
+    .love-meter-section h3 {
+      font-size: 2.5em;
+      color: #d81b60;
+      margin-bottom: 30px;
+    }
+
+    .meter-bar {
+      background: #f8bbd0;
+      border-radius: 30px;
+      height: 50px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    #love-meter {
+      background: linear-gradient(90deg, #ff69b4, #d81b60, #ab47bc);
+      width: 0%;
+      height: 100%;
+      transition: width 1.2s ease-in-out;
+    }
+
+    #meter-message {
+      font-size: 1.8em;
+      margin-top: 30px;
+      color: #c2185b;
+    }
+
+    #fill-love {
+      font-size: 4em;
+      background: none;
+      border: none;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    .poem-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .poem-buttons button {
+      background: rgba(248, 187, 208, 0.9); 
+      border: 4px solid #f06292;
+      color: #8c1414; 
+      padding: 30px 20px;
+      border-radius: 60px;
+      font-size: 1.9em;
+      min-height: 110px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    .poem-buttons button:hover {
+      background: #f06292;
+      color: white;
+    }
+
+    .poem-box {
+      display: none;
+      background: rgba(255, 248, 253, 0.9); 
+      padding: 35px 25px;
+      margin: 40px auto;
+      max-width: 90%;
+      border-radius: 40px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.12);
+      backdrop-filter: blur(8px);
+    }
+
+    .poem-box.active {
+      display: block;
+    }
+
+    .poem-box p {
+      font-size: 1.7em;
+      line-height: 2.1;
+    }
+
+    .photo-gallery {
+      padding: 40px 20px;
+    }
+
+    .slideshow-container {
+      max-width: 90%;
+      margin: 30px auto;
+      position: relative;
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    }
+
+    .slideshow-img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      display: none;
+      border-radius: 30px;
+    }
+
+    .slideshow-img.active {
+      display: block;
+    }
+
+    #promises {
+      background: rgba(255, 248, 253, 0.9); 
+      padding: 40px 25px;
+      margin: 40px auto;
+      max-width: 90%;
+      border-radius: 40px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.12);
+      backdrop-filter: blur(8px);
+    }
+
+    #promises ul {
+      text-align: left;
+      max-width: 80%;
+      margin: 0 auto;
+      font-size: 1.7em;
+      line-height: 2.2;
+    }
+
+    #reasons {
+      background: rgba(255, 248, 253, 0.9); 
+      padding: 40px 25px;
+      margin: 40px auto;
+      max-width: 90%;
+      border-radius: 40px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.12);
+      backdrop-filter: blur(8px);
+    }
+
+    .reasons-container {
+      height: 450px;
+      overflow: hidden;
+      position: relative;
+      margin: 30px auto;
+      max-width: 85%;
+    }
+
+    .reasons-list {
+      animation: scrollReasons 80s linear infinite;
+      padding-top: 60px;
+      padding-bottom: 60px;
+    }
+
+    .reasons-list p {
+      margin: 50px 0;
+      padding: 25px 30px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 40px;
+      font-size: 1.7em;
+      box-shadow: 0 10px 30px rgba(156, 39, 176, 0.2);
+      max-width: 80%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    @keyframes scrollReasons {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-50%); }
+    }
+
+    .surprise {
+      background: rgba(255, 248, 253, 0.9); 
+      padding: 40px 25px;
+      margin: 40px auto;
+      max-width: 90%;
+      border-radius: 40px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.12);
+      backdrop-filter: blur(8px);
+    }
+
+    #surprise-content {
+      display: none;
+      margin-top: 40px;
+    }
+
+    #surprise-content img {
+      max-width: 100%;
+      border-radius: 30px;
+      box-shadow: 0 0 40px rgba(156, 39, 176, 0.4);
+      margin-bottom: 30px;
+    }
+
+    #surprise-content p {
+      font-size: 2.2em;
+      color: #c2185b;
+      font-weight: 700;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 10px;
+      }
+
+      header h1 {
+        font-size: 2.8em;
+      }
+
+      .top-buttons, .poem-buttons {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding: 0 10px;
+      }
+
+      #kiss-btn, #our-song-btn, .poem-buttons button {
+        font-size: 1.7em;
+        padding: 25px 20px;
+        min-height: 100px;
+      }
+
+      .poem-box p {
+        font-size: 1.5em;
+        line-height: 2;
+      }
+
+      .reasons-list p {
+        font-size: 1.5em;
+        padding: 20px 25px;
+      }
+
+      #promises ul {
+        font-size: 1.5em;
+      }
+
+      .love-meter-section h3 {
+        font-size: 2.2em;
+      }
+
+      #meter-message {
+        font-size: 1.6em;
+      }
+
+      #fill-love {
+        font-size: 3.5em;
+      }
+
+      .slideshow-container {
+        max-width: 95%;
+      }
+
+      .snowflake {
+        font-size: 1.2em;
+        opacity: 0.6;
+      }
+    }
+
+    #snowflakes {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    .snowflake {
+      position: absolute;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(100vh); }
+    }
+
+    @keyframes floatUp {
+      to { transform: translateY(-100vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="snowflakes"></div>
+
+  <header>
+    <h1>MERRY CHRISTMAS LOVEEEEEE🎄</h1>
+    <p>have a holly jolly christmas FN💕</p>
+    <p id="countdown"></p>
+  </header>
+
+  <div class="top-buttons">
+    <button id="kiss-btn">Click for a kiss 💋</button>
+    <button id="our-song-btn">Play Our Song 🎵💕</button>
+  </div>
+
+  <p class="music-note">Tap anywhere first, then play our song ❤️</p>
+
+  <p id="kiss-counter">Kisses given: 0 💋</p>
+
+  <div class="love-meter-section">
+    <h3>How Much I Love You ❤️</h3>
+    <div class="meter-bar">
+      <div id="love-meter"></div>
+    </div>
+    <p id="meter-message">Click the heart to fill it 💕</p>
+    <button id="fill-love">❤️</button>
+  </div>
+
+  <section class="poems">
+    <h2>Open When You’re Ready ✉️</h2>
+
+    <div class="poem-buttons">
+      <button data-poem="poem1">Open when you miss me</button>
+      <button data-poem="poem2">Open when you feel tired</button>
+      <button data-poem="poem3">Open on Christmas night</button>
+      <button data-poem="poem4">Open when you doubt us</button>
+    </div>
+
+    <div class="poem-box active" id="poem1">
+      <p> 💌<br>oh, to be filled and loved by you it’s the only thing i ask for it may seem simple to others but to me, it means the world, and more
+
+your touch, your skin where do i even begin? i only want to be filled, nothing else but you i’d rip out my own skin just to let your love flow in 
+
+you are what i live and breathe for not a day passes i don’t think of you the way you laugh at my jokes, the way you say sorry for the little things that never mattered
+
+there’s not a day that passes where i don't need you  you’re the only want i’ll ever need it’s you, or nothing it’s always been you, even when it shouldn’t be.
+
+and maybe that’s my curse, to love you until it hurts, to keep trying to pour from a heart that’s already half-empty. but even then, i’d still choose you again, and again, and again.</p>
+    </div>
+
+    <div class="poem-box" id="poem2">
+      <p> 💌<br>Rest easy, my love  I'm always here to hold you when you're tired. You deserve the world 
+        and the stars no one can hurt you now the monsters gone its on a run and im here to hold you til the morning comes
+      my beautiful girl</p>
+    </div>
+
+    <div class="poem-box" id="poem3">
+      <p> 💌<br>Everytime I look at you from afar I can't help but fall in love with you again and again. 
+        I can't help but imagine millions upon millions of lifetimes how things between us could've been different 
+        would we be frogs? Or would we be in a parallel universe where we were robots the possibilities are endless.
+         There's this one timeline probably somewhere hot coco cookies on the table yummy nummy Christmas food jazz playing 
+         on the tv the fire place crackling  the warm coats that warp against my body is your alas there we are having the 
+         time of our lives Merry Christmas love 🎄❤️</p>
+    </div>
+
+    <div class="poem-box" id="poem4">
+      <p> 💌<br>For you my dear I would do anything
+My love for you is a unending fire
+A burning passion that could burn you up
+It's a fire that takes anything in its way  between us
+Yes it's a fire that hurts others but I wouldn't let anything hurt you
+That's what this fire us for to protect you 
+I chose to be like this because I need thisni need you
+ If I have to get hurt or hurt anyone just to be with you or just to make you happy then so be it 
+I would die for you in a heart beat 
+There is not a line in the world I wouldn't cross for you
+I'd let this unending fire of mine burn the world for you.</p>
+    </div>
+  </section>
+
+  <section class="photo-gallery">
+    <h2>PICS!!! 💕</h2>
+    <div class="slideshow-container" id="slideshow">
+      <img class="slideshow-img active" src="pic/1.jpg" alt="PICS">
+      <img class="slideshow-img" src="pic/2.jpg" alt="PICS">
+      <img class="slideshow-img" src="pic/3.jpg" alt="PICS">
+      <img class="slideshow-img" src="pic/4.jpg" alt="PICS">
+      <img class="slideshow-img" src="pic/5.jpg" alt="PICS">
+      <img class="slideshow-img" src="pic/6.jpg" alt="PICS">
+      <img class="slideshow-img" src="pic/7.jpg" alt="PICS">
+      <img class="slideshow-img" src="pic/8.jpg" alt="PICS">
+      <img class="slideshow-img" src="pic/9.jpg" alt="PICS">
+      <img class="slideshow-img" src="pic/10.jpg" alt="PICS">
+      <img class="slideshow-img" src="pic/11.jpg" alt="PICS">
+      <img class="slideshow-img" src="pic/12.jpg" alt="PICS">
+      <img class="slideshow-img" src="pic/13.jpg" alt="PICS">
+      <img class="slideshow-img" src="pic/14.jpg" alt="PICS">
+      <img class="slideshow-img" src="pic/15.jpg" alt="PICS">
+      <img class="slideshow-img" src="pic/16.jpg" alt="PICS">
+      <img class="slideshow-img" src="pic/17.jpg" alt="PICS">
+      <img class="slideshow-img" src="pic/18.jpg" alt="PICS">
+      <img class="slideshow-img" src="pic/19.jpg" alt="PICS">
+      <img class="slideshow-img" src="pic/20.jpg" alt="PICS">
+    </div>
+  </section>
+
+  <section id="promises">
+    <h2>My Promises 💖</h2>
+    <ul>
+      <li>Always laugh with you (even at your bad jokes 😜)</li>
+      <li>Hold your hand in storms (and every sunny day too)</li>
+      <li>Make cozy memories forever (movie nights, cuddles, you + me)</li>
+      <li>Love you harder every single day</li>
+      <li>Reply faster</li>
+      <li>Wait for you in everything</li>
+      <li>And so much more... you're my everything ❤️</li>
+    </ul>
+  </section>
+
+  <section id="reasons">
+    <h2>Reasons Why I Love You ❤️✨</h2>
+    <div class="reasons-container">
+      <div class="reasons-list">
+        <!-- First set -->
+        <p>Your smile lights up my entire world</p>
+        <p>The way you laugh at my dumb jokes</p>
+        <p>How you make ordinary moments magical</p>
+        <p>Your good morning (and good night) texts</p>
+        <p>Your kind heart and beautiful soul</p>
+        <p>How safe I feel when I'm with you</p>
+        <p>You’re my favorite notification</p>
+        <p>Your voice is my favorite sound</p>
+        <p>Every single thing about you, Sian</p>
+        <!-- Duplicated set for smooth infinite scroll -->
+        <p>Your smile lights up my entire world</p>
+        <p>The way you laugh at my dumb jokes</p>
+        <p>How you make ordinary moments magical</p>
+        <p>Your good morning (and good night) texts</p>
+        <p>Your kind heart and beautiful soul</p>
+        <p>How safe I feel when I'm with you</p>
+        <p>You’re my favorite notification</p>
+        <p>Your voice is my favorite sound</p>
+        <p>Every single thing about you, Sian</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="surprise">
+    <h2>One Last Thing 🎁</h2>
+    <button id="surprise-btn">Open Carefully</button>
+
+    <div id="surprise-content">
+      <img src="surpise%20fn/fuck-you-cat.png" alt="Surprise Image">
+      <p>SURPRISE!!! My forever Christmas wish is you 🎁❤️🎄<br>You're my gift every single day ❄️💕</p>
+    </div>
+  </section>
+
+  <audio id="ourSong">
+    <source src="music/our_song.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // Poem buttons
+    document.querySelectorAll('.poem-buttons button').forEach(button => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('.poem-box').forEach(box => box.classList.remove('active'));
+        document.getElementById(button.getAttribute('data-poem')).classList.add('active');
+      });
+    });
+
+    // Countdown
+    function updateCountdown() {
+      const christmas = new Date('December 25, 2025 00:00:00');
+      const now = new Date();
+      let distance = christmas - now;
+
+      if (distance < 0) {
+        document.getElementById('countdown').innerHTML = "IT'S CHRISTMAS!!! I love you Sian 🎄💕";
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById('countdown').innerHTML = 
+        `Only ${days}d ${hours}h ${minutes}m ${seconds}s until Christmas with you ❤️`;
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // Slideshow
+    const slides = document.querySelectorAll('.slideshow-img');
+    let currentSlide = 0;
+    if (slides.length > 0) {
+      slides[0].classList.add('active');
+      if (slides.length > 1) {
+        setInterval(() => {
+          slides[currentSlide].classList.remove('active');
+          currentSlide = (currentSlide + 1) % slides.length;
+          slides[currentSlide].classList.add('active');
+        }, 4000);
+      }
+    }
+
+    // Surprise
+    document.getElementById('surprise-btn').addEventListener('click', () => {
+      document.getElementById('surprise-content').style.display = 'block';
+      document.getElementById('surprise-btn').style.display = 'none';
+      launchConfetti();
+    });
+
+    function launchConfetti() {
+      for (let i = 0; i < 60; i++) {
+        const confetti = document.createElement('div');
+        confetti.innerHTML = ['🎄','🎅','🎁','🔔','❤️','❄️','💕'][Math.floor(Math.random()*7)];
+        confetti.style.position = 'fixed';
+        confetti.style.left = Math.random() * 100 + 'vw';
+        confetti.style.top = '-20px';
+        confetti.style.fontSize = Math.random() * 1.2 + 1.2 + 'em';
+        confetti.style.zIndex = '9999';
+        confetti.style.pointerEvents = 'none';
+        confetti.style.animation = 'fall ' + (Math.random() * 4 + 6) + 's linear forwards';
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 10000);
+      }
+    }
+
+    // Kiss counter & effects
+    let kissCount = 0;
+    document.getElementById('kiss-counter').innerHTML = `Kisses given: ${kissCount} 💋`;
+
+    function maybeFireworks() {
+      if (Math.random() < 0.15) {
+        for (let i = 0; i < 15; i++) {
+          const sparkle = document.createElement('div');
+          sparkle.innerHTML = ['✨', '⭐', '💫', '🌟'][Math.floor(Math.random()*4)];
+          sparkle.style.position = 'fixed';
+          sparkle.style.left = Math.random() * 100 + 'vw';
+          sparkle.style.top = Math.random() * 100 + 'vh';
+          sparkle.style.fontSize = '1.8em';
+          sparkle.style.pointerEvents = 'none';
+          sparkle.style.animation = 'floatUp 2s ease-out forwards';
+          sparkle.style.zIndex = '9999';
+          document.body.appendChild(sparkle);
+          setTimeout(() => sparkle.remove(), 2000);
+        }
+      }
+    }
+
+    function createKiss(e, size = '2.5em') {
+      const kiss = document.createElement('div');
+      kiss.innerHTML = '💋';
+      kiss.style.position = 'fixed';
+      kiss.style.left = (e.clientX || window.innerWidth / 2) - 30 + 'px';
+      kiss.style.top = (e.clientY || window.innerHeight / 2) - 30 + 'px';
+      kiss.style.fontSize = size;
+      kiss.style.pointerEvents = 'none';
+      kiss.style.animation = 'floatUp 2s ease-out forwards';
+      kiss.style.zIndex = '9999';
+      document.body.appendChild(kiss);
+      setTimeout(() => kiss.remove(), 2000);
+      maybeFireworks();
+      kissCount++;
+      document.getElementById('kiss-counter').innerHTML = `Kisses given: ${kissCount} 💋`;
+    }
+
+    document.body.addEventListener('click', function(e) {
+      if (e.target.tagName === 'BUTTON') return;
+      createKiss(e);
+    });
+
+    document.getElementById('kiss-btn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      createKiss(e, '4em');
+    });
+
+    // Love meter
+    let loveLevel = 0;
+    const loveMessages = [
+      "Just starting... but already a lot ❤️",
+      "Getting warmer 🥰",
+      "Halfway there!",
+      "So much love it's overflowing 💕",
+      "MAX LOVE – I love you to infinity!!! 🌌"
+    ];
+
+    document.getElementById('fill-love').addEventListener('click', () => {
+      loveLevel = Math.min(loveLevel + 20, 100);
+      document.getElementById('love-meter').style.width = loveLevel + '%';
+      const msgIndex = Math.floor(loveLevel / 20);
+      document.getElementById('meter-message').innerHTML = loveMessages[msgIndex];
+    });
+
+    // Song
+    const ourSongBtn = document.getElementById('our-song-btn');
+    const ourSong = document.getElementById('ourSong');
+    let isPlaying = false;
+
+    ourSongBtn.addEventListener('click', () => {
+      if (isPlaying) {
+        ourSong.pause();
+        ourSongBtn.innerHTML = 'Play Our Song 🎵💕';
+        isPlaying = false;
+      } else {
+        ourSong.play().catch(() => {});
+        ourSongBtn.innerHTML = 'Pause Our Song ⏸❤️';
+        isPlaying = true;
+      }
+    });
+
+    ourSong.addEventListener('ended', () => {
+      ourSongBtn.innerHTML = 'Play Our Song Again? 🎵💕';
+      isPlaying = false;
+    });
+
+    // Snowflakes – light on mobile
+    function createSnowflake() {
+      const s = document.createElement('div');
+      s.classList.add('snowflake');
+      const isHeart = Math.random() > 0.5;
+      s.innerHTML = isHeart 
+        ? ['❤️', '💕', '💖', '🩷'][Math.floor(Math.random()*4)]
+        : ['❄️', '❅', '❆'][Math.floor(Math.random()*3)];
+      s.style.left = Math.random() * 100 + 'vw';
+      s.style.animationDuration = Math.random() * 12 + 18 + 's';
+      s.style.fontSize = Math.random() * 0.6 + 1 + 'em';
+      s.style.color = isHeart ? '#ff69b4' : '#fff';
+      document.getElementById('snowflakes').appendChild(s);
+      setTimeout(() => s.remove(), 30000);
+    }
+    setInterval(createSnowflake, 800);
+  </script>
+
+</body>
+</html>
